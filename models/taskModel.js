@@ -1,16 +1,10 @@
-// ---------------------------------------------------------
-// MODEL
-// Responsible for the application's data and business logic.
-// In a real app this would talk to a database. Here we use a
-// simple in-memory array so the whole project stays easy to
-// run and explain in a short video.
-// ---------------------------------------------------------
+
 
 let tasks = [
-  { id: 1, title: 'Design notebook cover', priority: 'high', done: false },
-  { id: 2, title: 'Laser engrave keychain sample', priority: 'medium', done: false },
-  { id: 3, title: 'Reply to Al Ain Municipality email', priority: 'high', done: true },
-  { id: 4, title: 'Order UV flatbed ink', priority: 'low', done: false }
+  { id: 1, title: 'Get groceries', priority: 'low', done: false },
+  { id: 2, title: 'Laundry', priority: 'medium', done: false },
+  { id: 3, title: 'Reply to client email', priority: 'high', done: true },
+  { id: 4, title: 'Order Supplies', priority: 'low', done: false }
 ];
 
 let nextId = 5;
