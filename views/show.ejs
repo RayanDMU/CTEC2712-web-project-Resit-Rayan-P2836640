@@ -1,0 +1,50 @@
+<%- include('partials/header') %>
+
+  <!-- Outer layer: this article is a block-level grid with two columns -->
+  <article class="task-detail">
+
+    <!-- Nested layer 1: main info block (flex column) -->
+    <div class="detail-main">
+      <h2><%= task.title %></h2>
+
+      <!-- Nested layer 2: a flex row of stat "chips" sitting inside
+           the flex column above - display types are layered three
+           deep here: grid -> flex column -> flex row. -->
+      <div class="detail-stats">
+        <span class="stat-chip">
+          <span class="stat-label">Priority</span>
+          <span class="badge badge-<%= task.priority %>"><%= task.priority %></span>
+        </span>
+        <span class="stat-chip">
+          <span class="stat-label">Status</span>
+          <%= task.done ? 'Done' : 'Not done' %>
+        </span>
+        <span class="stat-chip">
+          <span class="stat-label">ID</span>
+          #<%= task.id %>
+        </span>
+      </div>
+
+      <div class="actions">
+        <a href="/tasks">Back to all tasks</a>
+        <a href="/tasks/<%= task.id %>/edit">Edit</a>
+
+        <form action="/tasks/<%= task.id %>/toggle?_method=PUT" method="POST">
+          <button type="submit"><%= task.done ? 'Mark not done' : 'Mark done' %></button>
+        </form>
+
+        <form action="/tasks/<%= task.id %>?_method=DELETE" method="POST">
+          <button type="submit" class="danger">Delete</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Nested layer 1 (sibling): a side panel, sitting next to
+         detail-main as the second column of the outer grid -->
+    <aside class="detail-side">
+      <h3>About this view</h3>
+      <p>This page demonstrates a task rendered by the <code>show</code> controller action, using data looked up by its ID.</p>
+    </aside>
+  </article>
+
+<%- include('partials/footer') %>

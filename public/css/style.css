@@ -1,0 +1,184 @@
+* { box-sizing: border-box; }
+
+body {
+  font-family: system-ui, sans-serif;
+  margin: 0;
+  color: #222;
+  background: #f7f7f9;
+}
+
+/* ---------- Header / nav (outer display type: block/flex) ---------- */
+.site-header {
+  background: #1a1a2e;
+  color: white;
+  padding: 1rem 2rem;
+  display: flex;              /* outer display type: flex */
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.site-header nav a {
+  color: white;
+  margin-left: 1rem;
+  text-decoration: none;
+}
+
+.site-main {
+  padding: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* ---------- Task grid (outer: grid) ---------- */
+/* This is intrinsic / responsive design: no media query needed.
+   auto-fit + minmax lets the grid decide how many columns fit,
+   based on the available space. */
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.25rem;
+}
+
+/* ---------- Task card (this element's outer type is "grid item"
+   because its parent is a grid - but ITS OWN inner display type,
+   for its own children, is flex/column below) ---------- */
+.task-card {
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1rem;
+  display: flex;               /* inner display type for this card's children */
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.task-card.is-done {
+  opacity: 0.6;
+}
+
+/* Nested one level deeper: the card header is ALSO flex, but as a row.
+   This shows layered display types: grid -> flex column -> flex row. */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.card-header h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+/* inline-block so the badge sits inline with text but keeps padding/shape */
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+}
+
+.badge-high   { background: #ffd6d6; color: #a30000; }
+.badge-medium { background: #fff3cd; color: #8a6500; }
+.badge-low    { background: #d6f5d6; color: #1e7d1e; }
+
+.status { margin: 0; font-size: 0.85rem; color: #555; }
+
+/* Actions row - another nested flex layer */
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-top: auto; /* pushes actions to bottom of the flex column */
+}
+
+.actions form { display: inline; }
+
+button, .actions a {
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  background: white;
+  cursor: pointer;
+  text-decoration: none;
+  color: #222;
+  font-size: 0.85rem;
+}
+
+button.danger { border-color: #a30000; color: #a30000; }
+
+/* ---------- Detail page ---------- */
+/* Outer layer: two-column grid (main content + side panel).
+   Intrinsic sizing: the side panel takes a fixed-ish share,
+   main content takes the rest, and it collapses to one column
+   on narrow viewports automatically via auto-fit. */
+.task-detail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.5rem;
+  background: white;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 1.5rem;
+}
+
+/* Nested layer: this column's own children are stacked with flex */
+.detail-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Nested layer, one level deeper: a flex ROW of chips inside
+   the flex COLUMN above - display types layered three deep:
+   grid (task-detail) -> flex column (detail-main) -> flex row (detail-stats) */
+.detail-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.stat-chip {
+  display: flex;             /* yet another nested flex layer, this time small and inline-ish */
+  flex-direction: column;
+  gap: 0.15rem;
+  font-size: 0.9rem;
+}
+
+.stat-label {
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  color: #888;
+}
+
+.detail-side {
+  background: #f2f2f5;
+  border-radius: 6px;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: #444;
+}
+
+.detail-side h3 {
+  margin-top: 0;
+  font-size: 0.95rem;
+}
+
+/* ---------- Form ---------- */
+.task-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  max-width: 320px;
+}
+
+.error { color: #a30000; }
+
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  color: #777;
+  font-size: 0.85rem;
+}

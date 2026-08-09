@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+
+  <section aria-labelledby="edit-heading">
+    <h2 id="edit-heading">Edit task</h2>
+
+    <% if (typeof error !== 'undefined') { %>
+      <p class="error" role="alert"><%= error %></p>
+    <% } %>
+
+    <!-- Method-override: forms only support GET/POST natively, so we
+         send POST with ?_method=PUT and middleware rewrites it to a
+         real PUT request before it reaches the router. -->
+    <form action="/tasks/<%= task.id %>?_method=PUT" method="POST" class="task-form">
+      <label for="title">Title</label>
+      <input type="text" id="title" name="title" value="<%= task.title %>" required>
+
+      <label for="priority">Priority</label>
+      <select id="priority" name="priority">
+        <option value="low"    <%= task.priority === 'low' ? 'selected' : '' %>>Low</option>
+        <option value="medium" <%= task.priority === 'medium' ? 'selected' : '' %>>Medium</option>
+        <option value="high"   <%= task.priority === 'high' ? 'selected' : '' %>>High</option>
+      </select>
+
+      <button type="submit">Save changes</button>
+    </form>
+
+    <a href="/tasks/<%= task.id %>">Cancel</a>
+  </section>
+
+<%- include('partials/footer') %>

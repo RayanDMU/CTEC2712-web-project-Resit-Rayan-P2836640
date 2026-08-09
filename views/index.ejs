@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+  <!-- <section> groups related content with its own heading -->
+  <section aria-labelledby="tasks-heading">
+    <h2 id="tasks-heading">All tasks</h2>
+
+    <!-- Outer display type here is "grid" - this container arranges
+         its direct children (the .task-card articles) into a
+         responsive grid. -->
+    <div class="task-grid">
+      <% tasks.forEach(task => { %>
+        <!-- <article> is used because each card is a self-contained
+             piece of content that would still make sense on its own. -->
+        <article class="task-card <%= task.done ? 'is-done' : '' %>">
+
+          <!-- Inner display type: this card's own content is laid out
+               with flexbox (a row), nested INSIDE the grid cell above. -->
+          <div class="card-header">
+            <h3><%= task.title %></h3>
+            <span class="badge badge-<%= task.priority %>"><%= task.priority %></span>
+          </div>
+
+          <p class="status"><%= task.done ? 'Done' : 'Not done' %></p>
+
+          <!-- Hypermedia controls: the server embeds the links and
+               forms the client needs to act next. The client doesn't
+               need to know the URL structure in advance - it just
+               follows the controls provided in this HTML response. -->
+          <div class="actions">
+            <a href="/tasks/<%= task.id %>">View</a>
+
+            <form action="/tasks/<%= task.id %>/toggle?_method=PUT" method="POST">
+              <button type="submit"><%= task.done ? 'Mark not done' : 'Mark done' %></button>
+            </form>
+
+            <form action="/tasks/<%= task.id %>?_method=DELETE" method="POST">
+              <button type="submit" class="danger">Delete</button>
+            </form>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+  </section>
+
+<%- include('partials/footer') %>

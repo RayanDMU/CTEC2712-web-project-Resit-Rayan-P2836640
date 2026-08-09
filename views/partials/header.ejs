@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Board</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- <header> is a semantic landmark: assistive tech announces this
+       as the page banner region, distinct from the main content. -->
+  <header class="site-header">
+    <h1>Task Board</h1>
+    <!-- <nav> creates a "navigation" landmark region -->
+    <nav aria-label="Primary">
+      <a href="/tasks">All tasks</a>
+      <a href="/tasks/new">New task</a>
+    </nav>
+  </header>
+
+  <!-- <main> marks the primary content of the page. There should
+       only ever be one <main> per page. -->
+  <main class="site-main">
